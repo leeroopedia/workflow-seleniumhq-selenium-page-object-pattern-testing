@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        nav { background: #0066cc; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; margin-bottom: 20px; }
+        nav .brand-logo { font-size: 20px; font-weight: bold; cursor: pointer; color: #fff; text-decoration: none; }
+        nav .nav-link { color: #fff; margin-left: 16px; text-decoration: none; }
+        nav .nav-link.active { text-decoration: underline; }
+        .user-menu { cursor: pointer; position: relative; }
+        #logout-link { display: none; position: absolute; right: 0; top: 30px; background: #fff; color: #333; padding: 8px 16px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .dashboard-widget { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+        .notification.unread { background: #fff3cd; padding: 8px 12px; border-radius: 4px; margin-bottom: 4px; }
+        .alert.active { background: #f8d7da; padding: 8px 12px; border-radius: 4px; margin-bottom: 4px; }
+        .activity-item { padding: 6px 0; border-bottom: 1px solid #eee; }
+        #search-input { padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px; }
+        #search-button { padding: 8px 16px; background: #0066cc; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="brand-logo" href="#">MyApp</a>
+        <div>
+            <a class="nav-link active" href="#">Dashboard</a>
+            <a class="nav-link" href="#">Reports</a>
+            <a class="nav-link" href="#">Settings</a>
+        </div>
+        <div class="user-menu" onclick="toggleLogout()">
+            Admin ▼
+            <div id="logout-link" onclick="window.location.href='login.html'">Logout</div>
+        </div>
+    </nav>
+
+    <div id="welcome-message">Welcome back, Admin!</div>
+
+    <div style="margin: 16px 0;">
+        <input type="text" id="search-input" placeholder="Search..." />
+        <button id="search-button">Search</button>
+    </div>
+
+    <div class="dashboard-widget">
+        <h3>Sales Overview</h3>
+        <p>Total sales this month: $12,340</p>
+    </div>
+    <div class="dashboard-widget">
+        <h3>Recent Orders</h3>
+        <p>15 orders pending fulfillment</p>
+    </div>
+    <div class="dashboard-widget">
+        <h3>User Activity</h3>
+        <p>42 active users today</p>
+    </div>
+
+    <h3>Notifications</h3>
+    <div class="notification unread">New order received (#1042)</div>
+    <div class="notification unread">Payment confirmed (#1041)</div>
+    <div class="alert active">Server load above 80%</div>
+
+    <div id="recent-activity">
+        <h3>Recent Activity</h3>
+        <div class="activity-item">User JohnDoe placed order #1042</div>
+        <div class="activity-item">Admin updated product catalog</div>
+        <div class="activity-item">System backup completed</div>
+    </div>
+
+    <script>
+        function toggleLogout() {
+            var el = document.getElementById('logout-link');
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
